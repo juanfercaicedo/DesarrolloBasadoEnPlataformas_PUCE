@@ -1,0 +1,54 @@
+## Seguridad básica de las API's
+- La seguridad es transversal, se aplica en todas las capas de la aplicación
+- En el middleware configuramos las partes de seguridades
+    - El middleware tiene que hacer:
+    - Https
+    - Cors
+    - Validación
+    - Sanitización
+    - Autenticación
+    - Autorización
+    - JWT 
+- OWASP TOP10 -> Nos da 10 categorías y tenemos que determinar cuales de las 10 aplicamos en nuestras api's para que sean seguras
+    - Comunidad abierta sin fines de lucro
+    - Es un conjunto priorizado de categorías de riesgo para apliaciones y API's
+    - Las 10 categorías que debemos considerar son:
+        - Broken access control, los usuarios acceden a recursos o acciones fuera de sus permisos
+        - Cryptographic Failures, datos sensibles sin cifrar, contraseñas en texto plano o claves débiles
+        - Injection. SQL, NoSQL, comandos o HTML inyectados por entradas no válidas
+        - Insecure Design. Falta de controles de seguridad desde la arquitectura. La seguridad no se deja al final, la tenemos que considerar desde el primer día.
+        - Security Misconfiguration. Configuraciones por defecto, CORS abierto, errores detallados
+        - Vulnerable and Outdated Components. Librerias y dependencias desactualizadas
+        - Identification and Authentication Failures. Sesiones, credenciales o autenticación mal gestionada
+            - Una gestión mal gestionada, ocurre cuando una aplicación tiene fallos al crear, mantener, proteger o cerrar la conexión temporal que identifica a un usuario autenticado
+        - Software and Data Integrity Failures. Actualizaciones o datos no verificados, como deserializaciones inseguras.
+        - Security logging and monitoring failures. Registro y monitoreo insuficientes; ataques pasan desapercibidos.
+            - En el servidor creamos un archivo .log y hacemos que ahí se guarden los registros de errores o ataques
+        - Server-Side Request Forgery. El servidor hace peticiones a ubicaciones controladas por el atacante.
+            - Ocultar los detaller internos de los errores del servidor al cliente
+- Principios de seguridad:
+    - Principio 1:
+        - Cada usuario y componente recibe solo los permisos estrictamente necesarios
+    - Principio  2:
+        - Toda entrada extera se trata como potencialmente maliciosa
+    - Principio 3
+        - La protección no depende de un único mecanismo
+    - Principio 4
+        - Ante un error, el sistema falla sin exponer información sensible.
+- Para poder hacer autenticación y verificación, en nuestra base de datos tenemos que aumentar tres tablas: usuario, rol y usuario_rol
+    - Separamos los usuarios de la base de datos, de los usuarios de la aplicación
+    - Si el usuario se valida, la contraseña y el usuario está bien por ende está autenticado
+    - Las tablas nos dicen el rol del usuario, por ejemplo admin o cliente
+    - Para determinar eso utilizamos el modelo de usurios de la aplicación
+    - El ORM autentica y valida, pero lo comprueba con la base de datos
+## JWT
+- Nos dice quién eres y qué puedes hacer
+- El JWT es generado por el middleware
+- Tiene tres partes:
+    - Cabecera(Header) -> Versión, tipo, algorítmo, descripción.
+    - Payload -> Aquí va el rol, id, fecha y hora de expiración del token 
+    - Firma -> Aquí va el token
+- Durante el tiempo de expiración, apartir de la segunda petición, se valida en la capa del middleware
+    - REST corta la conexión después de cada petición(sinestado), por lo tanto para solucionarlo ocupamos JWT
+- Cuando el cliente hace una petición, el servidor verifica la firma.
+- JWT tiene un RFC: [RFC](rfc.editor.org/info/)
