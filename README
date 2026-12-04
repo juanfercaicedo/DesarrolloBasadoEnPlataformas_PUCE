@@ -34,3 +34,7 @@
     - Aumentar tablas de B.D.D de usuario, rol, usuario_rol.
 - Framework para proyecto: ember
 - JWT y Hash
+- Preguntas teóricas de la arquitectura
+    - Revisar el flujo de la web
+    - Revisar accesibilidad, WCAG, criterios ARIA, interfaz de usuario, validación de entradas en el formulario
+    - Migración de ember, migra mi frontend a ember teniendo en consideración las validaciones de los formularios, accesibilidad, adaptabilidad en diferentes dispositivos.
